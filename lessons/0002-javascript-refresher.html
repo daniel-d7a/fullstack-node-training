@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Day 2: JavaScript Refresher</title>
+    <link
+      class="bootstrap-css"
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+    />
+    <style>
+      body {
+        font-family: "Segoe UI", system-ui, sans-serif;
+        background-color: #f8f9fa;
+        color: #2d3748;
+        line-height: 1.7;
+      }
+      .container {
+        max-width: 900px;
+      }
+      .card {
+        border: none;
+        border-radius: 12px;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      }
+      pre {
+        background: #1a202c;
+        color: #e2e8f0;
+        padding: 1.25rem;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        overflow-x: auto;
+      }
+      code {
+        color: #d63384;
+        font-family: monospace;
+        font-weight: 600;
+      }
+      pre code {
+        color: inherit;
+        font-weight: normal;
+      }
+      .section-title {
+        border-bottom: 2px solid #e2e8f0;
+        padding-bottom: 0.5rem;
+        margin-top: 2.5rem;
+        font-weight: 700;
+        color: #1a202c;
+      }
+      .sub-section-title {
+        font-weight: 600;
+        color: #4a5568;
+        margin-top: 1.5rem;
+      }
+    </style>
+  </head>
+  <body class="py-5">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <span class="badge bg-primary px-3 py-2">Day 2</span>
+        <span class="text-muted fw-semibold">JavaScript Refresher</span>
+      </div>
+
+      <h1 class="fw-bold mb-3 text-dark">Day 2: JavaScript Refresher</h1>
+      <p class="lead text-secondary">
+        Targeted JavaScript syntax &amp; DOM/Fetch paradigms needed for
+        fullstack development.
+      </p>
+
+      <hr class="my-4" />
+
+      <!-- Section 1: Objects -->
+      <h2 class="section-title">1. Objects</h2>
+      <p>Objects are key-value store maps. Crucial syntax patterns:</p>
+      <ul>
+        <li>
+          <strong>Property Access &amp; Shorthand:</strong> Access values using
+          dot notation or bracket notation. If key matches variable name, use
+          shorthand.
+        </li>
+        <li>
+          <strong>Destructuring:</strong> Extract variables straight from object
+          keys.
+        </li>
+      </ul>
+      <pre><code>// Object Shorthand &amp; Access
+const username = 'Alice';
+const role = 'admin';
+
+const user = {
+  username, // equivalent to username: username
+  role,
+  age: 28
+};
+
+console.log(user.username); // 'Alice' (Dot notation)
+console.log(user['age']);    // 28 (Bracket notation)
+
+// Object Destructuring
+const { username: name, age } = user;
+console.log(name, age); // 'Alice', 28</code></pre>
+
+      <!-- Section 2: Arrays & Array Functions -->
+      <h2 class="section-title">2. Arrays &amp; Essential Array Methods</h2>
+      <p>
+        We use functional programming methods on arrays to modify state or
+        generate layout elements without manual loops.
+      </p>
+
+      <div class="card p-3 mb-3 bg-light">
+        <h5><code>.map(callback)</code></h5>
+        <p>
+          Transforms every element in the array, returning a brand new array of
+          equal length. *Critical for list rendering.*
+        </p>
+        <pre><code>const numbers = [1, 2, 3];
+const squares = numbers.map(num => num * num); // [1, 4, 9]</code></pre>
+      </div>
+
+      <div class="card p-3 mb-3 bg-light">
+        <h5><code>.filter(callback)</code></h5>
+        <p>
+          Returns a new array containing only elements that pass a conditional
+          test (return true).
+        </p>
+        <pre><code>const tasks = [{ id: 1, done: true }, { id: 2, done: false }];
+const pending = tasks.filter(t => !t.done); // [{ id: 2, done: false }]</code></pre>
+      </div>
+
+      <div class="card p-3 mb-3 bg-light">
+        <h5><code>.find(callback)</code></h5>
+        <p>
+          Returns the *first single element* matching the criteria, or
+          <code>undefined</code> if no match exists.
+        </p>
+        <pre><code>const target = tasks.find(t => t.id === 1); // { id: 1, done: true }</code></pre>
+      </div>
+
+      <div class="card p-3 mb-3 bg-light">
+        <h5><code>.forEach(callback)</code></h5>
+        <p>
+          Executes a loop over array elements. Returns
+          <code>undefined</code> (no new array created).
+        </p>
+        <pre><code>tasks.forEach(t => console.log(t.id));</code></pre>
+      </div>
+
+      <div class="card p-3 mb-3 bg-light">
+        <h5><code>.includes(value)</code></h5>
+        <p>
+          Checks if an array contains a specific value, returning
+          <code>true</code> or <code>false</code>.
+        </p>
+        <pre><code>const roles = ['admin', 'user'];
+const isAdmin = roles.includes('admin'); // true</code></pre>
+      </div>
+
+      <!-- Section 3: Higher Order Functions -->
+      <h2 class="section-title">3. Higher-Order Functions (HOFs)</h2>
+      <p>
+        In JavaScript, functions are <strong>First-Class Citizens</strong>. This
+        means they can be treated like any other variable: passed into
+        variables, passed as arguments to other functions, or returned from
+        functions.
+      </p>
+      <p>
+        A <strong>Higher-Order Function</strong> is a function that does at
+        least one of the following:
+      </p>
+      <ol>
+        <li>
+          Takes one or more functions as arguments (commonly called
+          <strong>callbacks</strong>).
+        </li>
+        <li>Returns a new function as its result.</li>
+      </ol>
+
+      <h3 class="sub-section-title">Why use HOFs?</h3>
+      <ul>
+        <li>
+          <strong>Code Reusability:</strong> Abstract away repetitive execution
+          workflows (like loop controls) while leaving the internal calculation
+          logic configurable.
+        </li>
+        <li>
+          <strong>Separation of Concerns:</strong> Separate *how* to iterate or
+          handle events from *what* action to execute on each event.
+        </li>
+      </ul>
+
+      <h3 class="sub-section-title">
+        Example 1: Functions as Arguments (Callbacks)
+      </h3>
+      <p>
+        Commonly used in events and array functions. We pass a callback function
+        that will be executed later when needed.
+      </p>
+      <pre><code>// Custom HOF that executes an action twice
+function runTwice(action, value) {
+  action(value);
+  action(value);
+}
+
+const printMsg = (text) => console.log("Output: " + text);
+
+// Pass the 'printMsg' function reference as an argument
+runTwice(printMsg, "Hello!"); 
+// Logs:
+// "Output: Hello!"
+// "Output: Hello!"</code></pre>
+
+      <h3 class="sub-section-title">
+        Example 2: Functions returning Functions (Closures)
+      </h3>
+      <p>
+        Used to construct configuration templates or factory functions that lock
+        in specific parameters.
+      </p>
+      <pre><code>// Factory function creating customized tax calculation helpers
+function makeTaxCalculator(taxRate) {
+  // Returns a new function that remembers the 'taxRate' parameter
+  return function(price) {
+    return price + (price * taxRate);
+  };
+}
+
+const calculateSalesTax = makeTaxCalculator(0.15); // 15% rate locked in
+const calculateLuxuryTax = makeTaxCalculator(0.30); // 30% rate locked in
+
+console.log(calculateSalesTax(100)); // 115
+console.log(calculateLuxuryTax(100)); // 130</code></pre>
+
+      <!-- Section 4: Async/Await & Promises -->
+      <h2 class="section-title">
+        4. Asynchronous JS (The Point of Async/Await)
+      </h2>
+
+      <h3 class="sub-section-title">
+        The Problem: JavaScript is Single-Threaded
+      </h3>
+      <p>
+        JavaScript executes code on a single main thread. If a task takes time
+        (like requesting data from a database or a remote API), running it
+        synchronously would block the browser or server entirely. The user
+        wouldn't be able to click, type, or interact until the task completes.
+      </p>
+
+      <h3 class="sub-section-title">The Evolution: Callbacks &amp; Promises</h3>
+      <p>
+        To avoid blocking, JavaScript performs operations asynchronously.
+        Historically, this was handled via:
+      </p>
+      <ul>
+        <li>
+          <strong>Callbacks:</strong> Passing nested helper functions. Leads to
+          nested, unreadable code ("Callback Hell").
+        </li>
+        <li>
+          <strong>Promises:</strong> Representing a future value. Handled with
+          chains of <code>.then()</code> and <code>.catch()</code> blocks. While
+          better, long chains become hard to follow.
+        </li>
+      </ul>
+
+      <h3 class="sub-section-title">The Solution: Async/Await</h3>
+      <p>
+        Introduced to make asynchronous code look and behave like readable,
+        linear, synchronous code. It is syntactical sugar built on top of
+        Promises.
+      </p>
+      <ul>
+        <li>
+          <code>async</code>: Placed before a function declaration. Tells
+          JavaScript that this function will handle asynchronous operations and
+          will always return a Promise.
+        </li>
+        <li>
+          <code>await</code>: Placed only inside an <code>async</code> function
+          before a promise. It pauses function execution, waiting for the
+          promise to resolve, and returns the result directly. Other external
+          scripts continue running unaffected during the wait.
+        </li>
+      </ul>
+
+      <pre><code>// --- Old Way: Promise Chaining (.then) ---
+function getProfileOld() {
+  fetch('/api/user')
+    .then(response => response.json())
+    .then(user => {
+      console.log("Logged in user:", user.name);
+    })
+    .catch(error => {
+      console.error("Failed:", error);
+    });
+}
+
+// --- Modern Way: Async / Await ---
+async function getProfileNew() {
+  // Synchronous-looking try/catch blocks catch all async step errors
+  try {
+    const response = await fetch('/api/user'); // pauses here until network responds
+    const user = await response.json();        // pauses here until parsing completes
+    console.log("Logged in user:", user.name);
+  } catch (error) {
+    console.error("Failed:", error);
+  }
+}</code></pre>
+
+      <!-- Section 5: The DOM API (Targeted Selection/Manipulation) -->
+      <h2 class="section-title">5. The DOM API (Only what we use)</h2>
+      <p>
+        Avoid excessive DOM traversing. Master these essential element query and
+        manipulation steps:
+      </p>
+
+      <h5>1. Selection</h5>
+      <ul>
+        <li>
+          <code>document.getElementById('id')</code>: Fastest way to select
+          unique root nodes (like layout containers).
+        </li>
+        <li>
+          <code>document.querySelector('.selector')</code>: Universal selector
+          matching tag, class, or nested elements. Returns first match.
+        </li>
+        <li>
+          <code>document.querySelectorAll('.selector')</code>: Selects all
+          matches. Returns a static NodeList (convert to array or iterate via
+          <code>.forEach</code>).
+        </li>
+      </ul>
+
+      <h5>2. Manipulation</h5>
+      <ul>
+        <li>
+          <code>element.innerHTML</code>: Read or write raw HTML content string
+          inside a node. (Perfect for render/wipe patterns).
+        </li>
+        <li>
+          <code>element.textContent</code>: Read or write raw sanitized text.
+          Prevents HTML injection.
+        </li>
+        <li>
+          <code>element.value</code>: Read or write values from input boxes,
+          textareas, or drop-downs.
+        </li>
+        <li>
+          <code>element.classList</code>: Modify class attributes using methods
+          like <code>add('class')</code>, <code>remove('class')</code>, or
+          <code>toggle('class')</code>.
+        </li>
+      </ul>
+
+      <h5>3. Events &amp; Event Traversal</h5>
+      <ul>
+        <li>
+          <code>element.addEventListener(type, callback)</code>: Bind handlers.
+          Key events: <code>click</code>, <code>submit</code>,
+          <code>input</code>.
+        </li>
+        <li>
+          <code>event.preventDefault()</code>: Call inside forms to stop browser
+          page reloads.
+        </li>
+        <li>
+          <code>event.target.closest('selector')</code>: Traverses up the DOM
+          tree from event click origin to match the nearest tag/class. Critical
+          for finding IDs on parent tags.
+        </li>
+      </ul>
+      <pre><code>// Event Traversal Example
+document.querySelector('#task-list').addEventListener('click', (e) => {
+  if (e.target.classList.contains('delete-btn')) {
+    // Find closest parent &lt;li&gt; containing the data-id attribute
+    const id = e.target.closest('li').dataset.id;
+    deleteTask(id);
+  }
+});</code></pre>
+
+      <!-- Section 6: Fetch API -->
+      <h2 class="section-title">6. Fetch API</h2>
+      <p>Consumes backend API endpoints via HTTP requests.</p>
+      <pre><code>// GET request: Fetching tasks
+async function getTasks() {
+  const response = await fetch('/api/tasks');
+  const tasks = await response.json();
+  return tasks;
+}
+
+// POST request: Submitting new item (requires header and body serialization)
+async function createTask(taskData) {
+  const response = await fetch('/api/tasks', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + localStorage.getItem('token') // Auth headers
+    },
+    body: JSON.stringify(taskData)
+  });
+  return await response.json();
+}</code></pre>
+
+      <div class="alert alert-success mt-4">
+        <strong>Refresher Complete!</strong> Next step is building the Node
+        &amp; Express backend API in Lesson 3.
+      </div>
+    </div>
+    <script src="../assets/lesson-helper.js"></script>
+  </body>
+</html>

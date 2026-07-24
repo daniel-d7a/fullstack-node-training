@@ -1,0 +1,801 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Day 1: HTML & CSS Basics</title>
+    <link
+      class="bootstrap-css"
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+    />
+    <style>
+      body {
+        font-family: "Segoe UI", system-ui, sans-serif;
+        background-color: #f8f9fa;
+        color: #2d3748;
+        line-height: 1.7;
+      }
+      .container {
+        max-width: 960px;
+      }
+      .card {
+        border: none;
+        border-radius: 12px;
+        box-shadow:
+          0 4px 6px -1px rgba(0, 0, 0, 0.05),
+          0 2px 4px -1px rgba(0, 0, 0, 0.03);
+      }
+      pre {
+        background: #1a202c;
+        color: #e2e8f0;
+        padding: 1.25rem;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        overflow-x: auto;
+      }
+      code {
+        color: #d63384;
+        font-family: monospace;
+        font-weight: 600;
+      }
+      pre code {
+        color: inherit;
+        font-weight: normal;
+      }
+      .section-title {
+        border-bottom: 2px solid #e2e8f0;
+        padding-bottom: 0.5rem;
+        margin-top: 2.5rem;
+        font-weight: 700;
+        color: #1a202c;
+      }
+      .sub-section-title {
+        font-weight: 600;
+        color: #4a5568;
+        margin-top: 1.5rem;
+      }
+      .element-box {
+        background-color: #edf2f7;
+        padding: 0.75rem;
+        border-radius: 6px;
+        margin-bottom: 1rem;
+      }
+      .property-table th {
+        background-color: #edf2f7 !important;
+      }
+    </style>
+  </head>
+  <body class="py-5">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <span class="badge bg-primary px-3 py-2">Day 1</span>
+        <span class="text-muted fw-semibold">Day 1: Frontend Foundations</span>
+      </div>
+
+      <h1 class="fw-bold mb-3 text-dark">
+        Day 1: HTML, CSS, Bootstrap & JS Essentials
+      </h1>
+      <p class="lead text-secondary">
+        A comprehensive reference guide for developers transitioning to web
+        development.
+      </p>
+
+      <hr class="my-4" />
+
+      <!-- HTML SECTION -->
+      <h2 class="section-title">1. HTML: Document Structure & Elements</h2>
+      <p>
+        HTML (HyperText Markup Language) defines the structure and meaning of
+        web content.
+      </p>
+
+      <h3 class="sub-section-title">Core Document Skeleton</h3>
+      <pre><code>&lt;!DOCTYPE html&gt; &lt;!-- Informs browser of HTML5 standard --&gt;
+&lt;html lang="en"&gt; &lt;!-- Root element --&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt; &lt;!-- Character encoding --&gt;
+  &lt;title&gt;Page Title&lt;/title&gt; &lt;!-- Browser tab title --&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;!-- Viewable content goes here --&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+      <h3 class="sub-section-title">Basic Elements</h3>
+      <div class="element-box">
+        <strong><code>&lt;div&gt;</code> (Division):</strong> A generic
+        block-level container. It starts on a new line and takes up the full
+        width available. Used to group elements for styling or layout.
+      </div>
+      <div class="element-box">
+        <strong><code>&lt;span&gt;</code> (Span):</strong> A generic inline
+        container. Used to wrap small pieces of text or inline content without
+        starting a new line.
+      </div>
+      <div class="element-box">
+        <strong><code>&lt;p&gt;</code> (Paragraph):</strong> Represents a block
+        of text. Browsers automatically add margin before and after.
+      </div>
+      <div class="element-box">
+        <strong
+          ><code>&lt;h1&gt;</code> to
+          <code>&lt;h6&gt;</code> (Headings):</strong
+        >
+        Define headings. <code>&lt;h1&gt;</code> is the highest import/largest,
+        <code>&lt;h6&gt;</code> is the lowest/smallest.
+      </div>
+      <div class="element-box">
+        <strong
+          ><code>&lt;ul&gt;</code> &amp;
+          <code>&lt;ol&gt;</code> (Lists):</strong
+        >
+        <code>&lt;ul&gt;</code> defines an unordered list (bullet points), while
+        <code>&lt;ol&gt;</code> defines an ordered list (numbers). Both contain
+        <code>&lt;li&gt;</code> (list item) elements.
+      </div>
+
+      <h3 class="sub-section-title">Special &amp; Interactive Elements</h3>
+      <div class="card p-3 mb-3 bg-light">
+        <h5><code>&lt;img&gt;</code> (Image)</h5>
+        <p>
+          An empty/self-closing inline element to embed images. Key attributes:
+        </p>
+        <ul>
+          <li><code>src</code>: The path/URL to the image asset.</li>
+          <li>
+            <code>alt</code>: Alternative text description for accessibility and
+            screen readers.
+          </li>
+        </ul>
+        <pre><code>&lt;img src="logo.png" alt="Company Logo" width="200"&gt;</code></pre>
+      </div>
+
+      <div class="card p-3 mb-3 bg-light">
+        <h5><code>&lt;a&gt;</code> (Anchor)</h5>
+        <p>Creates hyperlinks to other web pages or files. Key attributes:</p>
+        <ul>
+          <li>
+            <code>href</code>: The target URL (e.g.,
+            <code>https://google.com</code> or local path
+            <code>/about.html</code>).
+          </li>
+          <li>
+            <code>target="_blank"</code>: Optional. Opens the link in a new
+            browser tab.
+          </li>
+        </ul>
+        <pre><code>&lt;a href="https://example.com" target="_blank"&gt;Visit Example Site&lt;/a&gt;</code></pre>
+      </div>
+
+      <div class="card p-3 mb-3 bg-light">
+        <h5><code>&lt;form&gt;</code> (Form)</h5>
+        <p>
+          A block-level container wrapping interactive input controls to submit
+          data. Key attributes:
+        </p>
+        <ul>
+          <li>
+            <code>action</code>: The URL where the form data will be sent (on
+            submit).
+          </li>
+          <li>
+            <code>method</code>: The HTTP method to use (typically
+            <code>GET</code> or <code>POST</code>).
+          </li>
+        </ul>
+        <pre><code>&lt;form action="/api/login" method="POST"&gt;
+  &lt;!-- Inputs go here --&gt;
+&lt;/form&gt;</code></pre>
+      </div>
+
+      <div class="card p-3 mb-3 bg-light">
+        <h5><code>&lt;input&gt;</code> (Input)</h5>
+        <p>
+          A multi-purpose input control. Behavior changes depending on the
+          <code>type</code> attribute:
+        </p>
+        <ul>
+          <li><code>type="text"</code>: Standard single-line text box.</li>
+          <li><code>type="password"</code>: Text box that masks characters.</li>
+          <li>
+            <code>type="email"</code>: Input field validated for email patterns.
+          </li>
+          <li><code>type="checkbox"</code>: Binary choice check box.</li>
+          <li>
+            <code>type="radio"</code>: Radio button. Grouped with identical
+            <code>name</code> attributes, allowing only one selection.
+          </li>
+        </ul>
+        <p>
+          Other essential input attributes: <code>name</code> (sent to backend
+          as key), <code>value</code> (default/actual data),
+          <code>placeholder</code> (hint text).
+        </p>
+        <pre><code>&lt;input type="text" name="username" placeholder="Enter username"&gt;
+&lt;input type="radio" name="gender" value="male"&gt; Male
+&lt;input type="radio" name="gender" value="female"&gt; Female</code></pre>
+      </div>
+
+      <!-- CSS SECTION -->
+      <h2 class="section-title">2. CSS: Selector Engine &amp; Common Styles</h2>
+      <p>CSS (Cascading Style Sheets) styles the structural HTML elements.</p>
+
+      <h3 class="sub-section-title">Selector Engine</h3>
+      <p>Selectors target specific elements for styling:</p>
+      <ul>
+        <li>
+          <strong>Tag Selector:</strong> Targets element type. (e.g.,
+          <code>p { color: red; }</code>)
+        </li>
+        <li>
+          <strong>Class Selector:</strong> Targets elements with matching
+          <code>class</code> attribute. Prefixed with a dot. (e.g.,
+          <code>.btn { padding: 8px; }</code>)
+        </li>
+        <li>
+          <strong>ID Selector:</strong> Targets single element with unique
+          <code>id</code>. Prefixed with a hash. (e.g.,
+          <code>#header-root { background: black; }</code>)
+        </li>
+        <li>
+          <strong>Descendant Selector:</strong> Hierarchy matching. Targets
+          children inside parent. (e.g.,
+          <code>.card p { margin: 0; }</code> targets all paragraphs inside
+          elements with class <code>card</code>)
+        </li>
+      </ul>
+
+      <h3 class="sub-section-title">The Box Model</h3>
+      <p>Every element is treated as a rectangular box, consisting of:</p>
+      <ol>
+        <li><strong>Content:</strong> The actual text/image.</li>
+        <li>
+          <strong>Padding:</strong> Space immediately surrounding content
+          (inside border).
+        </li>
+        <li><strong>Border:</strong> Line surrounding the padding.</li>
+        <li>
+          <strong>Margin:</strong> Outer space clearing distance from other
+          elements.
+        </li>
+      </ol>
+      <pre><code>.box {
+  box-sizing: border-box; /* padding & border won't expand overall width */
+}</code></pre>
+
+      <h3 class="sub-section-title">Common CSS Properties (35 Examples)</h3>
+      <table class="table table-bordered table-striped bg-white property-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Property</th>
+            <th>Purpose / Description</th>
+            <th>Example Values</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td><code>color</code></td>
+            <td>Font text color</td>
+            <td>
+              <code>#2d3748</code>, <code>rgb(0,0,0)</code>, <code>red</code>
+            </td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td><code>background-color</code></td>
+            <td>Background color of the element</td>
+            <td><code>#ffffff</code>, <code>rgba(0,0,0,0.1)</code></td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td><code>font-size</code></td>
+            <td>Size of text</td>
+            <td><code>16px</code>, <code>1.25rem</code>, <code>14pt</code></td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td><code>font-weight</code></td>
+            <td>Boldness/weight of font</td>
+            <td>
+              <code>bold</code>, <code>normal</code>, <code>600</code>,
+              <code>700</code>
+            </td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td><code>font-family</code></td>
+            <td>Font typeface family list</td>
+            <td><code>Arial, sans-serif</code>, <code>monospace</code></td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td><code>font-style</code></td>
+            <td>Italicize or style text</td>
+            <td>
+              <code>normal</code>, <code>italic</code>, <code>oblique</code>
+            </td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td><code>text-align</code></td>
+            <td>Horizontal text alignment</td>
+            <td>
+              <code>left</code>, <code>center</code>, <code>right</code>,
+              <code>justify</code>
+            </td>
+          </tr>
+          <tr>
+            <td>8</td>
+            <td><code>text-decoration</code></td>
+            <td>Add lines to text (underline, etc)</td>
+            <td>
+              <code>underline</code>, <code>line-through</code>,
+              <code>none</code>
+            </td>
+          </tr>
+          <tr>
+            <td>9</td>
+            <td><code>text-transform</code></td>
+            <td>Change text capitalization</td>
+            <td>
+              <code>uppercase</code>, <code>lowercase</code>,
+              <code>capitalize</code>
+            </td>
+          </tr>
+          <tr>
+            <td>10</td>
+            <td><code>line-height</code></td>
+            <td>Vertical height of inline text line</td>
+            <td><code>1.5</code>, <code>24px</code>, <code>120%</code></td>
+          </tr>
+          <tr>
+            <td>11</td>
+            <td><code>letter-spacing</code></td>
+            <td>Space between characters</td>
+            <td><code>1px</code>, <code>0.05em</code>, <code>normal</code></td>
+          </tr>
+          <tr>
+            <td>12</td>
+            <td><code>width</code></td>
+            <td>Width of the element</td>
+            <td><code>300px</code>, <code>50%</code>, <code>auto</code></td>
+          </tr>
+          <tr>
+            <td>13</td>
+            <td><code>height</code></td>
+            <td>Height of the element</td>
+            <td><code>150px</code>, <code>100vh</code>, <code>auto</code></td>
+          </tr>
+          <tr>
+            <td>14</td>
+            <td><code>min-width</code></td>
+            <td>Minimum width threshold</td>
+            <td><code>200px</code>, <code>30%</code></td>
+          </tr>
+          <tr>
+            <td>15</td>
+            <td><code>min-height</code></td>
+            <td>Minimum height threshold</td>
+            <td><code>100px</code>, <code>50vh</code></td>
+          </tr>
+          <tr>
+            <td>16</td>
+            <td><code>max-width</code></td>
+            <td>Maximum width limit for responsiveness</td>
+            <td><code>960px</code>, <code>100%</code></td>
+          </tr>
+          <tr>
+            <td>17</td>
+            <td><code>max-height</code></td>
+            <td>Maximum height limit</td>
+            <td><code>400px</code>, <code>80%</code></td>
+          </tr>
+          <tr>
+            <td>18</td>
+            <td><code>margin</code></td>
+            <td>Outside spacing on all 4 sides</td>
+            <td><code>10px</code>, <code>0 auto</code> (centers block)</td>
+          </tr>
+          <tr>
+            <td>19</td>
+            <td><code>padding</code></td>
+            <td>Inside spacing on all 4 sides</td>
+            <td><code>12px</code>, <code>8px 16px</code></td>
+          </tr>
+          <tr>
+            <td>20</td>
+            <td><code>border</code></td>
+            <td>Shorthand for border width, style, color</td>
+            <td><code>1px solid #ddd</code>, <code>2px dashed red</code></td>
+          </tr>
+          <tr>
+            <td>21</td>
+            <td><code>border-radius</code></td>
+            <td>Rounded corners size</td>
+            <td><code>8px</code>, <code>50%</code> (makes circle)</td>
+          </tr>
+          <tr>
+            <td>22</td>
+            <td><code>box-shadow</code></td>
+            <td>Drop shadow effect</td>
+            <td><code>0 4px 6px rgba(0,0,0,0.1)</code></td>
+          </tr>
+          <tr>
+            <td>23</td>
+            <td><code>opacity</code></td>
+            <td>Transparency level (0 to 1)</td>
+            <td><code>0.5</code>, <code>1</code>, <code>0</code></td>
+          </tr>
+          <tr>
+            <td>24</td>
+            <td><code>display</code></td>
+            <td>Layout behavior type</td>
+            <td>
+              <code>block</code>, <code>inline-block</code>, <code>none</code>
+            </td>
+          </tr>
+          <tr>
+            <td>25</td>
+            <td><code>position</code></td>
+            <td>Positioning context type</td>
+            <td>
+              <code>static</code>, <code>relative</code>, <code>absolute</code>,
+              <code>fixed</code>
+            </td>
+          </tr>
+          <tr>
+            <td>26</td>
+            <td><code>top</code> / <code>bottom</code></td>
+            <td>Vertical offset for positioned elements</td>
+            <td><code>0</code>, <code>10px</code>, <code>50%</code></td>
+          </tr>
+          <tr>
+            <td>27</td>
+            <td><code>left</code> / <code>right</code></td>
+            <td>Horizontal offset for positioned elements</td>
+            <td><code>0</code>, <code>20px</code>, <code>auto</code></td>
+          </tr>
+          <tr>
+            <td>28</td>
+            <td><code>z-index</code></td>
+            <td>Stacking order layer depth</td>
+            <td><code>1</code>, <code>100</code>, <code>-1</code></td>
+          </tr>
+          <tr>
+            <td>29</td>
+            <td><code>overflow</code></td>
+            <td>Handle content clipping outside bounds</td>
+            <td><code>hidden</code>, <code>scroll</code>, <code>auto</code></td>
+          </tr>
+          <tr>
+            <td>30</td>
+            <td><code>cursor</code></td>
+            <td>Mouse pointer appearance on hover</td>
+            <td>
+              <code>pointer</code>, <code>default</code>,
+              <code>not-allowed</code>
+            </td>
+          </tr>
+          <tr>
+            <td>31</td>
+            <td><code>box-sizing</code></td>
+            <td>Box model size calculations standard</td>
+            <td><code>border-box</code>, <code>content-box</code></td>
+          </tr>
+          <tr>
+            <td>32</td>
+            <td><code>transition</code></td>
+            <td>Animate style shifts smoothly</td>
+            <td><code>all 0.3s ease</code>, <code>opacity 0.2s</code></td>
+          </tr>
+          <tr>
+            <td>33</td>
+            <td><code>object-fit</code></td>
+            <td>Sizing control for embedded images</td>
+            <td><code>cover</code>, <code>contain</code>, <code>fill</code></td>
+          </tr>
+          <tr>
+            <td>34</td>
+            <td><code>list-style</code></td>
+            <td>Bullets/markers styling for list elements</td>
+            <td><code>none</code>, <code>square</code></td>
+          </tr>
+          <tr>
+            <td>35</td>
+            <td><code>visibility</code></td>
+            <td>Show/hide elements (retaining visual space)</td>
+            <td><code>visible</code>, <code>hidden</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- BOOTSTRAP SECTION -->
+      <h2 class="section-title">3. Bootstrap 5: Grid &amp; Utility Systems</h2>
+      <p>
+        Bootstrap 5 provides pre-compiled CSS classes to build layouts and
+        format pages rapidly without custom CSS files.
+      </p>
+
+      <h3 class="sub-section-title">Deep Dive: The Grid System</h3>
+      <p>
+        Bootstrap's mobile-first grid system divides the page layout into
+        <strong>12 vertical columns</strong>.
+      </p>
+
+      <h5>1. Key Grid Containers:</h5>
+      <ul>
+        <li>
+          <code>.container</code>: Centered container wrapping content with
+          responsive horizontal max-widths.
+        </li>
+        <li>
+          <code>.container-fluid</code>: Full-width container spanning 100% of
+          viewport width.
+        </li>
+        <li>
+          <code>.row</code>: Flexbox row container that wraps columns. Rows
+          cancel out container padding using negative margins.
+        </li>
+        <li>
+          <code>.col-{breakpoint}-{size}</code>: Columns that sit inside rows.
+        </li>
+      </ul>
+
+      <h5>2. Breakpoints (Responsive Web Design):</h5>
+      <p>Breakpoints apply styling thresholds based on browser window width:</p>
+      <table class="table table-sm table-bordered bg-white text-center">
+        <thead>
+          <tr class="table-light">
+            <th>Breakpoint</th>
+            <th>Infix</th>
+            <th>Screen Size</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Extra Small</td>
+            <td>None</td>
+            <td>&lt; 576px</td>
+          </tr>
+          <tr>
+            <td>Small</td>
+            <td><code>sm</code></td>
+            <td>&ge; 576px</td>
+          </tr>
+          <tr>
+            <td>Medium</td>
+            <td><code>md</code></td>
+            <td>&ge; 768px</td>
+          </tr>
+          <tr>
+            <td>Large</td>
+            <td><code>lg</code></td>
+            <td>&ge; 992px</td>
+          </tr>
+          <tr>
+            <td>Extra Large</td>
+            <td><code>xl</code></td>
+            <td>&ge; 1200px</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h5>3. Columns &amp; Offsets:</h5>
+      <ul>
+        <li>
+          <strong>Column Spans:</strong> Specify widths from <code>1</code> to
+          <code>12</code>. (e.g., <code>col-md-4</code> takes 4/12 columns = 33%
+          width on screen sizes 768px and up).
+        </li>
+        <li>
+          <strong>Equal Widths:</strong> Use <code>col</code> or
+          <code>col-md</code> without sizing integers to distribute width
+          equally.
+        </li>
+        <li>
+          <strong>Offsets:</strong> Shifts columns to the right using margin
+          offsets (e.g. <code>offset-md-3</code> moves column right by 3 grid
+          slots).
+        </li>
+        <li>
+          <strong>Alignment Helpers:</strong> Align columns horizontally
+          (<code>justify-content-center</code>,
+          <code>justify-content-between</code> on row) or vertically
+          (<code>align-items-center</code>, <code>align-self-end</code>).
+        </li>
+      </ul>
+
+      <h3 class="sub-section-title">Deep Dive: Utility Classes</h3>
+      <p>
+        Utilities are single-purpose classes to format spacing, visibility, and
+        basic visuals:
+      </p>
+      <ul>
+        <li>
+          <strong>Spacing (Margin &amp; Padding):</strong> <br />Format:
+          <code>{property}{side}-{size}</code> or
+          <code>{property}{side}-{breakpoint}-{size}</code>.
+          <ul>
+            <li>
+              Properties: <code>m</code> (margin), <code>p</code> (padding)
+            </li>
+            <li>
+              Sides: <code>t</code> (top), <code>b</code> (bottom),
+              <code>s</code> (start/left), <code>e</code> (end/right),
+              <code>x</code> (left+right horizontal), <code>y</code> (top+bottom
+              vertical), blank (all 4 sides)
+            </li>
+            <li>
+              Sizes: <code>0</code> (removes padding/margin),
+              <code>1</code> (0.25rem), <code>2</code> (0.5rem),
+              <code>3</code> (1rem), <code>4</code> (1.5rem),
+              <code>5</code> (3rem), <code>auto</code>
+            </li>
+            <li>
+              Example: <code>mb-4</code> sets margin-bottom to 1.5rem.
+              <code>py-md-3</code> sets top and bottom padding to 1rem for
+              medium screens and up.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Flexbox Helpers:</strong> <br />Use <code>d-flex</code> to
+          make an element a flex container. Control layout direction
+          (<code>flex-column</code>, <code>flex-row</code>), alignment
+          (<code>align-items-center</code>, <code>align-items-stretch</code>),
+          and justification (<code>justify-content-between</code>,
+          <code>justify-content-center</code>).
+        </li>
+        <li>
+          <strong>Borders &amp; Shadows:</strong> <br />Apply quick borders and
+          drop shadows: <code>border</code>, <code>border-bottom</code>,
+          <code>border-0</code> (removes border), <code>rounded</code> (adds
+          border-radius), <code>rounded-circle</code>, and
+          <code>shadow-sm</code>, <code>shadow</code>, <code>shadow-lg</code>.
+        </li>
+        <li>
+          <strong>Display Control:</strong> <br />Toggle visibility or display
+          types: <code>d-none</code> (hides element completely),
+          <code>d-block</code>, <code>d-inline-block</code>. Responsive hiding:
+          <code>d-none d-md-block</code> (hides on mobile, displays on
+          tablet/desktop).
+        </li>
+      </ul>
+
+      <h3 class="sub-section-title">Important UI Components &amp; Use Cases</h3>
+      <div class="row row-cols-1 row-cols-md-2 g-3 mt-1">
+        <div class="col">
+          <div class="card h-100 p-3 bg-light">
+            <h6>Navbar (Navigation Bar)</h6>
+            <small class="text-secondary d-block mb-2"
+              >Use case: Top header menu bar containing logo, page navigation
+              links, and search forms.</small
+            >
+          </div>
+        </div>
+        <div class="col">
+          <div class="card h-100 p-3 bg-light">
+            <h6>Card (Cards)</h6>
+            <small class="text-secondary d-block mb-2"
+              >Use case: Dashboard widget, task summary, item list item, or
+              bordered form panel wrapper.</small
+            >
+          </div>
+        </div>
+        <div class="col">
+          <div class="card h-100 p-3 bg-light">
+            <h6>Button (Buttons)</h6>
+            <small class="text-secondary d-block mb-2"
+              >Use case: Triggers form submit action, edit commands, redirects,
+              or delete buttons (styled via classes like
+              <code>btn-primary</code> or <code>btn-danger</code>).</small
+            >
+          </div>
+        </div>
+        <div class="col">
+          <div class="card h-100 p-3 bg-light">
+            <h6>Alert (Alert boxes)</h6>
+            <small class="text-secondary d-block mb-2"
+              >Use case: Banner notification alerting the user of success,
+              invalid auth warnings, or connection errors.</small
+            >
+          </div>
+        </div>
+        <div class="col">
+          <div class="card h-100 p-3 bg-light">
+            <h6>Badge (Badges)</h6>
+            <small class="text-secondary d-block mb-2"
+              >Use case: Small indicator pills showing status tags (e.g.
+              "Completed", "Pending") or unread notification counts.</small
+            >
+          </div>
+        </div>
+        <div class="col">
+          <div class="card h-100 p-3 bg-light">
+            <h6>Table (Data Tables)</h6>
+            <small class="text-secondary d-block mb-2"
+              >Use case: Tabular list representation for users, database rows,
+              or application entities.</small
+            >
+          </div>
+        </div>
+        <div class="col">
+          <div class="card h-100 p-3 bg-light">
+            <h6>Modal (Modal Dialogs)</h6>
+            <small class="text-secondary d-block mb-2"
+              >Use case: Floating screen overlays containing confirmation
+              actions, secondary prompt warnings, or localized profile/edit
+              fields without page transitions.</small
+            >
+          </div>
+        </div>
+        <div class="col">
+          <div class="card h-100 p-3 bg-light">
+            <h6>List Group (List Groups)</h6>
+            <small class="text-secondary d-block mb-2"
+              >Use case: Multi-row vertical stacks for tasks, simple vertical
+              menu list selections, or status details feed items.</small
+            >
+          </div>
+        </div>
+        <div class="col">
+          <div class="card h-100 p-3 bg-light">
+            <h6>Input Group (Input Fields Prefix/Suffix)</h6>
+            <small class="text-secondary d-block mb-2"
+              >Use case: Combining labels, prepended buttons, text boxes, or
+              dropdown selectors side-by-side as a single visual layout (e.g.
+              adding the "$" symbol prepend to money inputs).</small
+            >
+          </div>
+        </div>
+        <div class="col">
+          <div class="card h-100 p-3 bg-light">
+            <h6>Dropdown (Dropdown Menus)</h6>
+            <small class="text-secondary d-block mb-2"
+              >Use case: Floating lists containing custom configurations, user
+              settings buttons, logout links, or dynamic task list filtering
+              options.</small
+            >
+          </div>
+        </div>
+        <div class="col">
+          <div class="card h-100 p-3 bg-light">
+            <h6>Spinner (Loading Spinner)</h6>
+            <small class="text-secondary d-block mb-2"
+              >Use case: Rotating loading border indicator representing backend
+              fetching delay, saving request progress, or authenticating loading
+              status.</small
+            >
+          </div>
+        </div>
+        <div class="col">
+          <div class="card h-100 p-3 bg-light">
+            <h6>Pagination (Page Selectors)</h6>
+            <small class="text-secondary d-block mb-2"
+              >Use case: Bottom horizontal list with "Previous", "Next", and
+              numbered page select elements to load chunked segments of large
+              lists/tables.</small
+            >
+          </div>
+        </div>
+      </div>
+
+      <!-- MODERN JS SECTION -->
+      <h2 class="section-title">4. JS &amp; DOM Refresher</h2>
+      <p>
+        Refer to the previous syllabus block for JavaScript variables, array
+        helpers, event delegation, and asynchronous
+        <code>fetch()</code> methods.
+      </p>
+
+      <div class="alert alert-success mt-4">
+        <strong>Lesson Complete!</strong> Open your browser to test and review
+        this layout structure.
+      </div>
+    </div>
+    <script src="../assets/lesson-helper.js"></script>
+  </body>
+</html>

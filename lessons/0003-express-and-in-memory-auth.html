@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Day 3: Express &amp; In-Memory Auth</title>
+    <link
+      class="bootstrap-css"
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+    />
+    <style>
+      body {
+        font-family: "Segoe UI", system-ui, sans-serif;
+        background-color: #f8f9fa;
+        color: #2d3748;
+        line-height: 1.7;
+      }
+      .container {
+        max-width: 960px;
+      }
+      .card {
+        border: none;
+        border-radius: 12px;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      }
+      pre {
+        background: #1a202c;
+        color: #e2e8f0;
+        padding: 1.25rem;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        overflow-x: auto;
+      }
+      code {
+        color: #d63384;
+        font-family: monospace;
+        font-weight: 600;
+      }
+      pre code {
+        color: inherit;
+        font-weight: normal;
+      }
+      .section-title {
+        border-bottom: 2px solid #e2e8f0;
+        padding-bottom: 0.5rem;
+        margin-top: 2.5rem;
+        font-weight: 700;
+        color: #1a202c;
+      }
+      .sub-section-title {
+        font-weight: 600;
+        color: #4a5568;
+        margin-top: 1.5rem;
+      }
+      .highlight-box {
+        background-color: #edf2f7;
+        padding: 1rem;
+        border-radius: 8px;
+        margin-bottom: 1.5rem;
+        border-left: 4px solid #4a5568;
+      }
+    </style>
+  </head>
+  <body class="py-5">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <span class="badge bg-primary px-3 py-2">Day 3</span>
+        <span class="text-muted fw-semibold">Backend API Foundations</span>
+      </div>
+
+      <h1 class="fw-bold mb-3 text-dark">
+        Day 3: Express &amp; In-Memory Auth
+      </h1>
+      <p class="lead text-secondary">
+        A comprehensive guide to understanding NodeJS, raw HTTP servers, APIs,
+        Express, and stateless authentication architectures.
+      </p>
+
+      <hr class="my-4" />
+
+      <!-- Section 1: What is NodeJS -->
+      <h2 class="section-title">1. Understanding Node.js &amp; Modules</h2>
+
+      <h3 class="sub-section-title">What is Node.js?</h3>
+      <p>
+        Browsers run JavaScript because they have a built-in JS engine (like
+        Chrome's V8). <strong>Node.js</strong> is that same V8 engine extracted
+        from the browser and wrapped in an environment that runs directly on
+        your computer's OS. This allows JavaScript to read/write local files,
+        connect to databases, and handle network traffic directly—forming the
+        backbone of backend development.
+      </p>
+
+      <h3 class="sub-section-title">
+        What is a Module and <code>require()</code>?
+      </h3>
+      <p>
+        To avoid massive single-file codebases, Node splits functionality into
+        files called <strong>Modules</strong>. To import a module, we use the
+        built-in <code>require()</code> function (CommonJS module standard). To
+        export properties from a module, we attach them to
+        <code>module.exports</code>.
+      </p>
+      <pre><code>// math.js (Module definition)
+const add = (a, b) => a + b;
+module.exports = { add };
+
+// server.js (Importing and using the module)
+const math = require('./math');
+console.log(math.add(5, 10)); // 15</code></pre>
+
+      <h3 class="sub-section-title">Core NodeJS Built-in Modules</h3>
+      <p>
+        NodeJS comes prepackaged with vital standard modules to perform OS
+        operations:
+      </p>
+      <ul>
+        <li>
+          <strong><code>fs</code> (File System):</strong> Used to read, write,
+          update, and delete files on your system.
+          <pre><code>const fs = require('fs');
+// Write content to a local file
+fs.writeFileSync('log.txt', 'Server booted up successfully');</code></pre>
+        </li>
+        <li>
+          <strong><code>path</code>:</strong> Resolves absolute and relative
+          file directories safely across Windows, Linux, and macOS.
+          <pre><code>const path = require('path');
+const fullPath = path.join(__dirname, 'public', 'index.html');</code></pre>
+        </li>
+        <li>
+          <strong><code>os</code>:</strong> Provides diagnostic statistics about
+          the host operating system memory and CPU architecture.
+          <pre><code>const os = require('os');
+console.log(`Free memory: ${os.freemem()} bytes`);</code></pre>
+        </li>
+        <li>
+          <strong><code>http</code>:</strong> The core network module used to
+          listen for network packets and create low-level web servers.
+        </li>
+      </ul>
+
+      <h3 class="sub-section-title">
+        Creating a Web Server Without Frameworks
+      </h3>
+      <p>
+        You do not need Express to write a backend. We can build a raw web
+        server using only NodeJS's built-in <code>http</code> module:
+      </p>
+      <pre><code>const http = require('http');
+
+const server = http.createServer((req, res) => {
+  // Manual route checking
+  if (req.url === '/api/health' && req.method === 'GET') {
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({ status: 'ok' }));
+  } else {
+    res.writeHead(404, { 'Content-Type': 'text/plain' });
+    res.end('Not Found');
+  }
+});
+
+server.listen(3000, () => {
+  console.log('Raw Node server listening on port 3000');
+});</code></pre>
+
+      <!-- Section 2: What is an API -->
+      <h2 class="section-title">2. What is an API and Why Do We Need It?</h2>
+      <p>
+        An <strong>API (Application Programming Interface)</strong> is a bridge
+        that allows different software applications to communicate with each
+        other. In web development, a Web API is a set of endpoints (URLs)
+        exposed by a backend server that allows frontend client applications
+        (like browsers or mobile apps) to load and save data securely.
+      </p>
+      <p><strong>Why do we need an API?</strong></p>
+      <ul>
+        <li>
+          <strong>Separation of Concerns:</strong> The database containing
+          passwords, payment records, and user files should never be directly
+          accessible by a client browser. The API acts as a guarded gatekeeper.
+        </li>
+        <li>
+          <strong>Unified Backend:</strong> The same API can serve data to a
+          desktop website, a mobile app, and third-party integrations
+          simultaneously.
+        </li>
+      </ul>
+
+      <!-- Section 3: Understanding HTTP -->
+      <h2 class="section-title">3. HTTP: Protocol, Requests &amp; Responses</h2>
+      <p>
+        <strong>HTTP (HyperText Transfer Protocol)</strong> is the standard
+        communication protocol of the web. It uses a
+        <strong>Request-Response</strong> loop: the client sends a Request, and
+        the server returns a Response.
+      </p>
+
+      <div class="card p-3 mb-3 bg-light">
+        <h5>Core Anatomy of HTTP</h5>
+        <ul>
+          <li>
+            <strong>URL (Uniform Resource Locator):</strong> The target address
+            (e.g., <code>https://api.site.com/v1/tasks/42?priority=high</code>).
+            <ul>
+              <li>
+                <code>/v1/tasks</code>: <strong>Route/Path</strong> (where the
+                resource is).
+              </li>
+              <li>
+                <code>42</code>: <strong>Route Parameter</strong> (identifies
+                the specific task).
+              </li>
+              <li>
+                <code>?priority=high</code>:
+                <strong>Query Parameter</strong> (filters or sorts the resource
+                list).
+              </li>
+            </ul>
+          </li>
+          <li>
+            <strong>HTTP Methods (Verbs):</strong> Tells the server what action
+            to perform (<code>GET</code>, <code>POST</code>, <code>PUT</code>,
+            <code>DELETE</code>).
+          </li>
+          <li>
+            <strong>Headers:</strong> Metadata passed along with
+            request/response (e.g., <code>Content-Type: application/json</code>,
+            <code>Authorization: Bearer token</code>).
+          </li>
+          <li>
+            <strong>Request Body:</strong> The actual data payload sent from the
+            client (common on <code>POST</code>/<code>PUT</code> requests).
+          </li>
+          <li>
+            <strong>Response Status Codes:</strong> 3-digit codes showing if a
+            request was successful or failed:
+            <ul>
+              <li>
+                <code>200 OK</code> / <code>201 Created</code>: Success codes.
+              </li>
+              <li>
+                <code>400 Bad Request</code>: Client error (missing input
+                fields).
+              </li>
+              <li>
+                <code>401 Unauthorized</code>: Client is not logged in / missing
+                token.
+              </li>
+              <li>
+                <code>403 Forbidden</code>: Client is logged in but has no
+                permission to view.
+              </li>
+              <li>
+                <code>404 Not Found</code>: Route or resource doesn't exist.
+              </li>
+              <li>
+                <code>500 Internal Server Error</code>: Backend server code
+                crashed.
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Section 4: Express: Why Do We Need It? -->
+      <h2 class="section-title">4. Express: Why Do We Need It?</h2>
+      <p>
+        While the native <code>http</code> module works, it becomes extremely
+        tedious as the application grows. If you use raw Node, you have to write
+        manual code to parse incoming JSON bodies, handle CORS configuration,
+        map dynamic URL parameters, and handle static assets.
+      </p>
+      <p><strong>What Express provides:</strong></p>
+      <ol>
+        <li>
+          <strong>Easy Body Parsing:</strong> Automatically converts JSON
+          strings into JS objects (e.g. <code>req.body</code>).
+        </li>
+        <li>
+          <strong>Middleware Pipeline:</strong> Easily intercepts and updates
+          requests sequentially.
+        </li>
+        <li>
+          <strong>Cleaner Syntactic Sugar:</strong> Simplifies responses (e.g.
+          <code>res.status(201).json(data)</code> instead of setting headers and
+          serializing JSON string manually).
+        </li>
+        <li>
+          <strong>Express Router (Modular Routes):</strong> Solves the problem
+          of giant files. Instead of writing hundreds of routes inside a single
+          <code>server.js</code>, Express Router lets us split endpoints into
+          dedicated files and import them dynamically.
+        </li>
+      </ol>
+
+      <h3 class="sub-section-title">Why use Express Router?</h3>
+      <p>
+        Using a single file for all endpoints makes codebases unmaintainable.
+        Splitting routes by domain (e.g., <code>/api/auth</code> vs
+        <code>/api/tasks</code>) isolates concerns and keeps files small.
+      </p>
+
+      <h3 class="sub-section-title">Modular Routing Example</h3>
+      <pre><code>// routes/tasks.js (Dedicated Router File)
+const express = require('express');
+const router = express.Router();
+
+// Defined relative to the mount path prefix in server.js
+router.get('/', (req, res) => {
+  res.json({ message: 'Fetching all tasks' });
+});
+
+router.post('/', (req, res) => {
+  res.json({ message: 'Task created' });
+});
+
+module.exports = router;
+
+// server.js (Main Entry File)
+const express = require('express');
+const tasksRouter = require('./routes/tasks'); // Import router module
+const app = express();
+
+app.use(express.json());
+
+// Mount the tasks router on a base URL prefix
+app.use('/api/tasks', tasksRouter);
+
+app.listen(3000);</code></pre>
+
+      <!-- Section 5: What is Middleware -->
+      <h2 class="section-title">5. What is a Middleware?</h2>
+      <p>
+        A <strong>Middleware</strong> is a function that sits in the middle of
+        the request-response lifecycle. It has access to the Request object
+        (<code>req</code>), the Response object (<code>res</code>), and the next
+        middleware function in the stack (conventionally named
+        <code>next</code>).
+      </p>
+      <div class="highlight-box">
+        <strong>Analogy:</strong> Think of middleware as a security airport
+        checkpoint. The passenger (Request) must pass through identity checking
+        (Auth Middleware) and bag scanning (Validation Middleware) before
+        reaching the gate (Route Handler). If a middleware fails the check, it
+        ends the process immediately (returns <code>401</code>) and doesn't call
+        <code>next()</code>.
+      </div>
+      <pre><code>// Example Middleware: Verifies a secret token exists in request header
+const keyCheck = (req, res, next) => {
+  const apiKey = req.headers['api-key'];
+  if (apiKey !== 'secret-key-123') {
+    return res.status(403).json({ error: 'Forbidden. Invalid API Key' });
+  }
+  next(); // Validation passed! Call next to run target route handler.
+};</code></pre>
+
+      <!-- Section 6: Auth Flow -->
+      <h2 class="section-title">
+        6. Understanding Registration &amp; Login Flows
+      </h2>
+      <p>
+        Before implementing authentication, review how users are securely
+        registered and logged in using stateless tokens:
+      </p>
+
+      <h3 class="sub-section-title">A. The Registration Flow</h3>
+      <ol>
+        <li>
+          <strong>Submission:</strong> The client sends email and password
+          inside the request body.
+        </li>
+        <li>
+          <strong>Validation:</strong> The server checks if the email is already
+          registered.
+        </li>
+        <li>
+          <strong>Security (Hashing):</strong> The server generates a random
+          salt and hashes the plaintext password via <code>bcryptjs</code>.
+          <em>Passwords must never be saved as plain text!</em>
+        </li>
+        <li>
+          <strong>Storage:</strong> The server saves the email and the
+          <code>passwordHash</code> string in the database.
+        </li>
+      </ol>
+
+      <h3 class="sub-section-title">B. The Login Flow</h3>
+      <ol>
+        <li>
+          <strong>Submission:</strong> Client submits email and plaintext
+          password.
+        </li>
+        <li>
+          <strong>Verification:</strong> The server fetches the user record from
+          the database by email.
+        </li>
+        <li>
+          <strong>Comparison:</strong> The server uses <code>bcryptjs</code> to
+          securely compare the input password with the hashed password stored in
+          the database.
+        </li>
+        <li>
+          <strong>JWT Issuance:</strong> If matches, the server generates a JSON
+          Web Token (JWT) containing user ID data, signs it with a secret key,
+          and sends it back to the client.
+        </li>
+      </ol>
+
+      <!-- Section 7: Code Implementation -->
+      <h2 class="section-title">7. Setup &amp; Code Implementation</h2>
+      <p>
+        Create a clean directory and initialize npm. Note the addition of
+        <code>cookie-parser</code>:
+      </p>
+      <pre><code>npm init -y
+npm install express cors dotenv jsonwebtoken bcryptjs cookie-parser</code></pre>
+
+      <h3 class="sub-section-title">The Complete `server.js`</h3>
+      <pre><code>const express = require('express');
+const cors = require('cors');
+const cookieParser = require('cookie-parser');
+const bcrypt = require('bcryptjs');
+const jwt = require('jsonwebtoken');
+require('dotenv').config();
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+const JWT_SECRET = process.env.JWT_SECRET || 'my_fallback_secret_key';
+
+// CORS configuration supporting cookie exchange (credentials: true)
+app.use(cors({
+  origin: true, // Allow requests from any frontend port in dev
+  credentials: true // Crucial for receiving cookies
+}));
+app.use(express.json());
+app.use(cookieParser()); // Extracts cookies from headers and populates req.cookies
+
+// In-memory data stores
+let users = [];
+let tasks = [
+  { id: 1, title: 'Learn HTML/CSS', done: true },
+  { id: 2, title: 'Setup Express API', done: false }
+];
+
+// --- AUTH ROUTE: REGISTER ---
+app.post('/api/auth/register', async (req, res) => {
+  const { email, password } = req.body;
+  if (!email || !password) {
+    return res.status(400).json({ error: 'Email and password required' });
+  }
+  const exists = users.find(u => u.email === email);
+  if (exists) return res.status(400).json({ error: 'User already exists' });
+
+  const salt = await bcrypt.genSalt(10);
+  const passwordHash = await bcrypt.hash(password, salt);
+
+  const newUser = { id: Date.now(), email, passwordHash };
+  users.push(newUser);
+  res.status(201).json({ message: 'User registered successfully', userId: newUser.id });
+});
+
+// --- AUTH ROUTE: LOGIN (Sets HTTP-Only Cookie) ---
+app.post('/api/auth/login', async (req, res) => {
+  const { email, password } = req.body;
+  const user = users.find(u => u.email === email);
+  if (!user) return res.status(401).json({ error: 'Invalid credentials' });
+
+  const isMatch = await bcrypt.compare(password, user.passwordHash);
+  if (!isMatch) return res.status(401).json({ error: 'Invalid credentials' });
+
+  // Generate Token
+  const token = jwt.sign({ id: user.id, email: user.email }, JWT_SECRET, { expiresIn: '1h' });
+
+  // Set HTTP-Only Cookie
+  res.cookie('token', token, {
+    httpOnly: true, // Prevents client-side JS from reading the cookie (protects from XSS)
+    secure: process.env.NODE_ENV === 'production', // Only send over HTTPS in production
+    sameSite: 'lax', // Protections against CSRF attacks
+    maxAge: 3600000 // 1 hour in milliseconds
+  });
+
+  res.json({ message: 'Login successful' });
+});
+
+// --- AUTH ROUTE: LOGOUT (Clears Cookie) ---
+app.post('/api/auth/logout', (req, res) => {
+  res.clearCookie('token');
+  res.json({ message: 'Logged out successfully' });
+});
+
+// --- AUTHENTICATION SHIELD MIDDLEWARE ---
+const authMiddleware = (req, res, next) => {
+  // Read token from req.cookies populated by cookie-parser
+  const token = req.cookies.token;
+
+  if (!token) return res.status(401).json({ error: 'Access denied. No token provided.' });
+
+  try {
+    const verified = jwt.verify(token, JWT_SECRET);
+    req.user = verified; // Attach verification payload (id, email) to req object
+    next();
+  } catch (error) {
+    res.status(401).json({ error: 'Invalid or expired token.' });
+  }
+};
+
+// --- AUTH ROUTE: ME (Used by frontend auth guards on page load) ---
+app.get('/api/auth/me', authMiddleware, (req, res) => {
+  res.json({ id: req.user.id, email: req.user.email });
+});
+
+// --- CRUD ENDPOINT: GET ALL ---
+app.get('/api/tasks', authMiddleware, (req, res) => {
+  res.json(tasks);
+});
+
+// --- CRUD ENDPOINT: POST CREATE ---
+app.post('/api/tasks', authMiddleware, (req, res) => {
+  const { title } = req.body;
+  if (!title) return res.status(400).json({ error: 'Title required' });
+  const newTask = {
+    id: tasks.length ? tasks[tasks.length - 1].id + 1 : 1,
+    title,
+    done: false
+  };
+  tasks.push(newTask);
+  res.status(201).json(newTask);
+});
+
+// Global Error Handler
+app.use((err, req, res, next) => {
+  console.error(err.stack);
+  res.status(500).json({ error: 'Server crashed!' });
+});
+
+app.listen(PORT, () => {
+  console.log(`Server listening on http://localhost:${PORT}`);
+});</code></pre>
+
+      <div class="alert alert-success mt-4">
+        <strong>Lesson Complete!</strong> Next step is connecting database
+        tables and query statements in Lesson 4.
+      </div>
+    </div>
+    <script src="../assets/lesson-helper.js"></script>
+  </body>
+</html>

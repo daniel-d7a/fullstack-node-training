@@ -1,0 +1,114 @@
+/* Sidebar and layout helper styles */
+
+body {
+  padding-top: 2rem;
+  padding-bottom: 4rem;
+}
+
+/* Sidebar navigation styling */
+.sidebar-nav {
+  position: sticky;
+  top: 2rem;
+  height: calc(100vh - 4rem);
+  overflow-y: auto;
+  padding-right: 1rem;
+}
+
+.sidebar-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #a0aec0;
+  margin-bottom: 0.75rem;
+}
+
+.sidebar-list {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 1.5rem;
+}
+
+.sidebar-item a {
+  display: block;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.9rem;
+  color: #4a5568;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: all 0.15s ease;
+  white-space: normal;
+  word-break: break-word;
+}
+
+.sidebar-item a:hover {
+  background-color: #edf2f7;
+  color: #2d3748;
+}
+
+.sidebar-item.active a {
+  background-color: #ebf8ff;
+  color: #2b6cb0;
+  font-weight: 600;
+}
+
+/* Right table of contents sidebar */
+.toc-sidebar {
+  position: sticky;
+  top: 2rem;
+  height: calc(100vh - 4rem);
+  overflow-y: auto;
+  border-left: 1px solid #e2e8f0;
+  padding-left: 1.25rem;
+}
+
+.toc-item a {
+  display: block;
+  padding: 0.25rem 0;
+  font-size: 0.85rem;
+  color: #718096;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.toc-item a:hover {
+  color: #2d3748;
+}
+
+/* Style Prism Line Numbers and block wrappers */
+.code-wrapper {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+.copy-btn {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  background-color: rgba(255, 255, 255, 0.15);
+  color: #cbd5e1;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 0.25rem 0.5rem;
+  font-size: 0.7rem;
+  border-radius: 4px;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.2s ease;
+}
+
+.copy-btn:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+}
+
+.copy-btn.copied {
+  background-color: #2e7d32;
+  border-color: #388e3c;
+  color: #ffffff;
+}
+
+pre.line-numbers {
+  position: relative;
+  padding-left: 3.8em;
+  counter-reset: linenumber;
+}
