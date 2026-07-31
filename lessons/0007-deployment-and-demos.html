@@ -131,12 +131,13 @@
       </p>
 
       <h3 class="sub-section-title">Updating `server.js`</h3>
-      <pre><code>const express = require('express');
-const cookieParser = require('cookie-parser');
-const path = require('path');
-const authRouter = require('./routes/auth');
-const tasksRouter = require('./routes/tasks');
-require('dotenv').config();
+      <pre><code>import express from 'express';
+import cookieParser from 'cookie-parser';
+import path from 'node:path';
+import authRouter from './routes/auth.js';
+import tasksRouter from './routes/tasks.js';
+import dotenv from 'dotenv';
+dotenv.config();
 
 const app = express();
 // Dynamic port assignment: use cloud host PORT env, or fallback to 3000 locally

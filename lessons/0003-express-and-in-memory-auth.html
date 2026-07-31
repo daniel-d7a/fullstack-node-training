@@ -93,22 +93,20 @@
       </p>
 
       <h3 class="sub-section-title">
-        What is a Module and <code>require()</code>?
+        What is a Module and <code>import</code>/<code>export</code>?
       </h3>
       <p>
         To avoid massive single-file codebases, Node splits functionality into
-        files called <strong>Modules</strong>. To import a module, we use the
-        built-in <code>require()</code> function (CommonJS module standard). To
-        export properties from a module, we attach them to
-        <code>module.exports</code>.
+        files called <strong>Modules</strong>. To bring in functionality from
+        another file, we use the <code>import</code> keyword. To expose
+        functionality from a module, we use the <code>export</code> keyword.
       </p>
       <pre><code>// math.js (Module definition)
-const add = (a, b) => a + b;
-module.exports = { add };
+export const add = (a, b) => a + b;
 
 // server.js (Importing and using the module)
-const math = require('./math');
-console.log(math.add(5, 10)); // 15</code></pre>
+import { add } from './math.js';
+console.log(add(5, 10)); // 15</code></pre>
 
       <h3 class="sub-section-title">Core NodeJS Built-in Modules</h3>
       <p>
@@ -119,20 +117,20 @@ console.log(math.add(5, 10)); // 15</code></pre>
         <li>
           <strong><code>fs</code> (File System):</strong> Used to read, write,
           update, and delete files on your system.
-          <pre><code>const fs = require('fs');
+          <pre><code>import fs from 'node:fs';
 // Write content to a local file
 fs.writeFileSync('log.txt', 'Server booted up successfully');</code></pre>
         </li>
         <li>
           <strong><code>path</code>:</strong> Resolves absolute and relative
           file directories safely across Windows, Linux, and macOS.
-          <pre><code>const path = require('path');
-const fullPath = path.join(__dirname, 'public', 'index.html');</code></pre>
+          <pre><code>import path from 'node:path';
+const fullPath = path.join(import.meta.dirname, 'public', 'index.html');</code></pre>
         </li>
         <li>
           <strong><code>os</code>:</strong> Provides diagnostic statistics about
           the host operating system memory and CPU architecture.
-          <pre><code>const os = require('os');
+          <pre><code>import os from 'node:os';
 console.log(`Free memory: ${os.freemem()} bytes`);</code></pre>
         </li>
         <li>
@@ -148,7 +146,7 @@ console.log(`Free memory: ${os.freemem()} bytes`);</code></pre>
         You do not need Express to write a backend. We can build a raw web
         server using only NodeJS's built-in <code>http</code> module:
       </p>
-      <pre><code>const http = require('http');
+      <pre><code>import http from 'node:http';
 
 const server = http.createServer((req, res) => {
   // Manual route checking
@@ -304,7 +302,7 @@ server.listen(3000, () => {
 
       <h3 class="sub-section-title">Modular Routing Example</h3>
       <pre><code>// routes/tasks.js (Dedicated Router File)
-const express = require('express');
+import express from 'express';
 const router = express.Router();
 
 // Defined relative to the mount path prefix in server.js
@@ -316,11 +314,11 @@ router.post('/', (req, res) => {
   res.json({ message: 'Task created' });
 });
 
-module.exports = router;
+export default router;
 
 // server.js (Main Entry File)
-const express = require('express');
-const tasksRouter = require('./routes/tasks'); // Import router module
+import express from 'express';
+import tasksRouter from './routes/tasks.js'; // Import router module
 const app = express();
 
 app.use(express.json());
@@ -418,12 +416,13 @@ const keyCheck = (req, res, next) => {
 npm install express cors dotenv jsonwebtoken bcryptjs cookie-parser</code></pre>
 
       <h3 class="sub-section-title">The Complete `server.js`</h3>
-      <pre><code>const express = require('express');
-const cors = require('cors');
-const cookieParser = require('cookie-parser');
-const bcrypt = require('bcryptjs');
-const jwt = require('jsonwebtoken');
-require('dotenv').config();
+      <pre><code>import express from 'express';
+import cors from 'cors';
+import cookieParser from 'cookie-parser';
+import bcrypt from 'bcryptjs';
+import jwt from 'jsonwebtoken';
+import dotenv from 'dotenv';
+dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 3000;
